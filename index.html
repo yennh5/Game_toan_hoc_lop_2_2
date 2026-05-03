@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thử thách Toán Học của Mỡ - Cuối Học Kỳ 2</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Nunito', sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #ff6347;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #4682b4;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        #quiz-container {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .question-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2e8b57;
+            margin-bottom: 20px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .option-btn {
+            background-color: #e6e6fa;
+            border: 2px solid #d8bfd8;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            font-family: inherit;
+        }
+        .option-btn:hover {
+            background-color: #dda0dd;
+        }
+        .option-btn.selected {
+            background-color: #ffd700;
+            border-color: #daa520;
+            font-weight: bold;
+        }
+        .option-btn.correct {
+            background-color: #98fb98 !important;
+            border-color: #2e8b57 !important;
+            color: #006400;
+        }
+        .option-btn.wrong {
+            background-color: #ffb6c1 !important;
+            border-color: #dc143c !important;
+            color: #8b0000;
+        }
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .action-btn {
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .action-btn:hover {
+            background-color: #ff7f50;
+        }
+        .action-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        #explanation-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f5fffa;
+            border-left: 5px solid #3cb371;
+            border-radius: 5px;
+            display: none;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+        #progress {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #666;
+            font-weight: bold;
+        }
+        #result-screen {
+            text-align: center;
+            display: none;
+        }
+        .score {
+            font-size: 40px;
+            color: #ff4500;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Thử thách Toán Học của Mỡ 🚀</h1>
+    <div class="subtitle">Ôn tập cuối Học Kỳ 2 - Lớp 2</div>
+
+    <div id="quiz-container">
+        <div id="progress">Câu 1 / 35</div>
+        <div class="question-title" id="question-text">Đang tải câu hỏi...</div>
+        
+        <div class="options" id="options-container">
+            <!-- Options will be generated here -->
+        </div>
+
+        <div id="explanation-box"></div>
+
+        <div class="controls">
+            <button class="action-btn" id="check-btn" onclick="checkAnswer()" disabled>Kiểm tra</button>
+            <button class="action-btn" id="next-btn" onclick="nextQuestion()" style="display: none;">Câu tiếp theo ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" id="quiz-container">
+        <h2>Tuyệt vời! Mỡ đã hoàn thành bài thi! 🎉</h2>
+        <div class="score">Điểm của con: <span id="final-score"></span>/35</div>
+        <p style="font-size: 20px;">Ba mẹ có thể xem lại bài cùng con hoặc bấm nút dưới đây để làm lại nhé!</p>
+        <button class="action-btn" onclick="location.reload()">Làm lại từ đầu 🔄</button>
+    </div>
+
+    <script>
+        const questions = [{"q": "Câu 1: Số gồm 3 trăm, 5 chục và 8 đơn vị được viết là:", "options": ["358", "385", "538", "853"], "answer": 0, "exp": "Chữ số hàng trăm là 3, hàng chục là 5, hàng đơn vị là 8. Ghép lại ta được số 358."}, {"q": "Câu 2: Số liền sau của số 399 là số nào?", "options": ["398", "400", "390", "401"], "answer": 1, "exp": "Số liền sau của một số thì lớn hơn số đó 1 đơn vị. 399 + 1 = 400."}, {"q": "Câu 3: Số liền trước của số 1000 là số nào?", "options": ["900", "990", "999", "1001"], "answer": 2, "exp": "Số liền trước của một số thì bé hơn số đó 1 đơn vị. 1000 - 1 = 999."}, {"q": "Câu 4: Dấu thích hợp điền vào chỗ chấm: 456 ... 465", "options": [">", "<", "=", "+"], "answer": 1, "exp": "So sánh hàng trăm giống nhau (đều là 4), hàng chục 5 < 6 nên 456 < 465."}, {"q": "Câu 5: Dãy số: 100, 200, 300, ..., ... Hai số tiếp theo điền vào chỗ chấm là:", "options": ["400, 600", "400, 500", "301, 302", "500, 600"], "answer": 1, "exp": "Đây là dãy các số tròn trăm tăng dần. Sau 300 sẽ là 400 và 500."}, {"q": "Câu 6: Kết quả của phép tính: 345 + 123 = ?", "options": ["468", "458", "467", "568"], "answer": 0, "exp": "Cộng lần lượt từ phải sang trái: 5+3=8; 4+2=6; 3+1=4. Kết quả là 468."}, {"q": "Câu 7: Kết quả của phép tính: 580 - 240 = ?", "options": ["320", "340", "240", "820"], "answer": 1, "exp": "Trừ lần lượt từ phải sang trái: 0-0=0; 8-4=4; 5-2=3. Kết quả là 340."}, {"q": "Câu 8: Tính: 45 + 27 = ?", "options": ["62", "72", "82", "61"], "answer": 1, "exp": "5 cộng 7 bằng 12, viết 2 nhớ 1. 4 cộng 2 là 6, thêm 1 là 7. Kết quả 72."}, {"q": "Câu 9: Tính: 82 - 36 = ?", "options": ["56", "46", "54", "44"], "answer": 1, "exp": "2 không trừ được 6, lấy 12 trừ 6 bằng 6, nhớ 1. 3 thêm 1 là 4; 8 trừ 4 bằng 4. Kết quả là 46."}, {"q": "Câu 10: 2 x 5 = ?", "options": ["7", "10", "15", "12"], "answer": 1, "exp": "Theo bảng nhân 2: 2 x 5 = 10 (tức là 2 được lấy 5 lần: 2+2+2+2+2 = 10)."}, {"q": "Câu 11: 5 x 6 = ?", "options": ["11", "35", "30", "25"], "answer": 2, "exp": "Theo bảng nhân 5: 5 x 6 = 30."}, {"q": "Câu 12: 14 : 2 = ?", "options": ["6", "7", "8", "9"], "answer": 1, "exp": "Theo bảng chia 2: 14 chia 2 bằng 7 (vì 2 x 7 = 14)."}, {"q": "Câu 13: 35 : 5 = ?", "options": ["5", "6", "7", "8"], "answer": 2, "exp": "Theo bảng chia 5: 35 chia 5 bằng 7 (vì 5 x 7 = 35)."}, {"q": "Câu 14: Hình nào sau đây có 4 cạnh?", "options": ["Hình tam giác", "Hình tròn", "Hình tứ giác", "Khối cầu"], "answer": 2, "exp": "Hình tứ giác là hình có 4 cạnh và 4 góc."}, {"q": "Câu 15: Quả bóng đá có dạng hình gì?", "options": ["Khối trụ", "Khối cầu", "Hình tròn", "Khối hộp chữ nhật"], "answer": 1, "exp": "Quả bóng có dạng khối cầu (không gian 3 chiều), phân biệt với hình tròn (chỉ là mặt phẳng)."}, {"q": "Câu 16: Hộp sữa bột (loại lon sắt) thường có dạng hình gì?", "options": ["Khối trụ", "Khối cầu", "Hình vuông", "Khối lập phương"], "answer": 0, "exp": "Hộp sữa có 2 đáy là hình tròn và phần thân tròn dài, đó là dạng Khối trụ."}, {"q": "Câu 17: 1 km = ... m? Số cần điền là:", "options": ["10", "100", "1000", "1"], "answer": 2, "exp": "1 ki-lô-mét bằng 1000 mét (1 km = 1000 m)."}, {"q": "Câu 18: 1 mét = ... xăng-ti-mét? Số cần điền là:", "options": ["10", "100", "1000", "10000"], "answer": 1, "exp": "1 mét (m) bằng 100 xăng-ti-mét (cm)."}, {"q": "Câu 19: Mẹ đi chợ mua 2kg thịt và 3kg cá. Hỏi mẹ đã mua tất cả bao nhiêu ki-lô-gam?", "options": ["4 kg", "5 kg", "6 kg", "1 kg"], "answer": 1, "exp": "Phép tính: 2 + 3 = 5 (kg). Mẹ đã mua tất cả 5 kg."}, {"q": "Câu 20: Một sợi dây dài 45dm, người ta cắt đi 15dm. Sợi dây còn lại dài bao nhiêu?", "options": ["30 dm", "60 dm", "20 dm", "40 dm"], "answer": 0, "exp": "Cắt đi tức là trừ bớt. Phép tính: 45 - 15 = 30 (dm)."}, {"q": "Câu 21: Đồng hồ chỉ kim ngắn ở số 3, kim dài ở số 12. Lúc đó là mấy giờ?", "options": ["12 giờ", "3 giờ 12 phút", "3 giờ", "15 giờ rưỡi"], "answer": 2, "exp": "Kim ngắn chỉ giờ, kim dài chỉ phút. Kim dài chỉ đúng số 12 là giờ chẵn. Vậy là 3 giờ."}, {"q": "Câu 22: Hôm nay là thứ Hai, ngày 10. Hỏi thứ Hai tuần sau là ngày mấy?", "options": ["Ngày 11", "Ngày 15", "Ngày 17", "Ngày 20"], "answer": 2, "exp": "Một tuần có 7 ngày. Thứ Hai tuần sau sẽ cách thứ Hai tuần này 7 ngày: 10 + 7 = 17."}, {"q": "Câu 23: Số chẵn lớn nhất có 2 chữ số là số nào?", "options": ["99", "98", "90", "100"], "answer": 1, "exp": "Số có 2 chữ số lớn nhất là 99, nhưng 99 là số lẻ. Nên số chẵn lớn nhất có 2 chữ số là 98."}, {"q": "Câu 24: Tổng của số lớn nhất có 1 chữ số và số bé nhất có 2 chữ số là bao nhiêu?", "options": ["19", "20", "18", "10"], "answer": 0, "exp": "Số lớn nhất có 1 chữ số là 9. Số bé nhất có 2 chữ số là 10. Tổng: 9 + 10 = 19."}, {"q": "Câu 25: Mỗi bàn có 2 học sinh, hỏi 5 bàn như vậy có tất cả bao nhiêu học sinh?", "options": ["7 học sinh", "10 học sinh", "3 học sinh", "15 học sinh"], "answer": 1, "exp": "Mỗi bàn có 2 bạn, 5 bàn thì ta lấy 2 x 5 = 10 (học sinh)."}, {"q": "Câu 26: Có 15 bông hoa được cắm đều vào 5 lọ. Hỏi mỗi lọ có mấy bông hoa?", "options": ["3 bông", "4 bông", "5 bông", "10 bông"], "answer": 0, "exp": "Chia đều 15 bông hoa vào 5 lọ, ta làm phép chia: 15 : 5 = 3 (bông)."}, {"q": "Câu 27: Đường gấp khúc ABC có 2 đoạn thẳng là AB dài 4cm và BC dài 5cm. Độ dài đường gấp khúc ABC là:", "options": ["1 cm", "9 cm", "20 cm", "8 cm"], "answer": 1, "exp": "Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng: 4 + 5 = 9 (cm)."}, {"q": "Câu 28: 15 lít + 25 lít = ?", "options": ["30 lít", "35 lít", "40 lít", "45 lít"], "answer": 2, "exp": "Ta tính 15 + 25 = 40. Thêm đơn vị vào là 40 lít."}, {"q": "Câu 29: Khối lớp 2 có 245 học sinh, khối lớp 3 có 210 học sinh. Cả hai khối có tất cả bao nhiêu học sinh?", "options": ["450 học sinh", "455 học sinh", "555 học sinh", "355 học sinh"], "answer": 1, "exp": "Tìm tất cả ta làm phép cộng: 245 + 210 = 455 (học sinh)."}, {"q": "Câu 30: Tìm x biết: x + 15 = 40", "options": ["25", "35", "55", "15"], "answer": 0, "exp": "x là số hạng chưa biết. Ta lấy tổng trừ đi số hạng đã biết: x = 40 - 15 = 25."}, {"q": "Câu 31: Tìm x biết: x - 20 = 50", "options": ["30", "70", "40", "60"], "answer": 1, "exp": "x là số bị trừ. Ta lấy hiệu cộng với số trừ: x = 50 + 20 = 70."}, {"q": "Câu 32: Bố cao 175 cm, Mỡ cao 120 cm. Hỏi bố cao hơn Mỡ bao nhiêu xăng-ti-mét?", "options": ["45 cm", "55 cm", "65 cm", "50 cm"], "answer": 1, "exp": "Muốn biết bố cao hơn bao nhiêu, ta làm phép trừ: 175 - 120 = 55 (cm)."}, {"q": "Câu 33: Trong bãi xe có 45 chiếc ô tô, sau đó có 18 chiếc chạy đi. Hỏi trong bãi còn lại bao nhiêu chiếc ô tô?", "options": ["27 chiếc", "37 chiếc", "63 chiếc", "28 chiếc"], "answer": 0, "exp": "Ô tô chạy đi ta dùng phép trừ: 45 - 18 = 27 (chiếc)."}, {"q": "Câu 34: Có 2 chục quyển vở chia đều cho 5 bạn. Mỗi bạn nhận được bao nhiêu quyển vở?", "options": ["2 quyển", "3 quyển", "4 quyển", "5 quyển"], "answer": 2, "exp": "2 chục = 20. Chia đều cho 5 bạn: 20 : 5 = 4 (quyển)."}, {"q": "Câu 35: Số 505 được đọc là:", "options": ["Năm trăm không chục năm đơn vị", "Năm trăm năm mươi năm", "Năm trăm linh lăm", "Năm trăm linh năm"], "answer": 3, "exp": "Cách đọc chuẩn là Năm trăm linh năm (hoặc lẻ năm)."}];
+        
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOptionIndex = -1;
+        let isAnswered = false;
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const checkBtn = document.getElementById('check-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const explanationBox = document.getElementById('explanation-box');
+        const progressText = document.getElementById('progress');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultScreen = document.getElementById('result-screen');
+        const finalScoreText = document.getElementById('final-score');
+
+        function loadQuestion() {
+            const currentQ = questions[currentQuestionIndex];
+            questionText.innerText = currentQ.q;
+            progressText.innerText = `Câu ${currentQuestionIndex + 1} / ${questions.length}`;
+            
+            optionsContainer.innerHTML = '';
+            selectedOptionIndex = -1;
+            isAnswered = false;
+            
+            checkBtn.style.display = 'inline-block';
+            checkBtn.disabled = true;
+            nextBtn.style.display = 'none';
+            explanationBox.style.display = 'none';
+
+            currentQ.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = option;
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(index, btn) {
+            if (isAnswered) return; // Khong cho doi dap an neu da kiem tra
+            
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.classList.remove('selected'));
+            
+            btn.classList.add('selected');
+            selectedOptionIndex = index;
+            checkBtn.disabled = false;
+        }
+
+        function checkAnswer() {
+            if (selectedOptionIndex === -1) return;
+            
+            isAnswered = true;
+            checkBtn.style.display = 'none';
+            nextBtn.style.display = 'inline-block';
+            
+            const currentQ = questions[currentQuestionIndex];
+            const allBtns = document.querySelectorAll('.option-btn');
+            
+            // Hien thi dung sai
+            if (selectedOptionIndex === currentQ.answer) {
+                allBtns[selectedOptionIndex].classList.add('correct');
+                score++;
+                explanationBox.innerHTML = "<strong>✅ Chính xác!</strong><br>" + currentQ.exp;
+                explanationBox.style.borderLeftColor = "#3cb371";
+                explanationBox.style.backgroundColor = "#f5fffa";
+            } else {
+                allBtns[selectedOptionIndex].classList.add('wrong');
+                allBtns[currentQ.answer].classList.add('correct');
+                explanationBox.innerHTML = "<strong>❌ Chưa đúng rồi!</strong><br>" + currentQ.exp;
+                explanationBox.style.borderLeftColor = "#dc143c";
+                explanationBox.style.backgroundColor = "#fff0f5";
+            }
+            
+            explanationBox.style.display = 'block';
+            
+            // Doi chu nut Next neu la cau cuoi
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.innerText = "Xem kết quả 🏆";
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizContainer.style.display = 'none';
+            resultScreen.style.display = 'block';
+            resultScreen.style.backgroundColor = 'white';
+            resultScreen.style.padding = '30px';
+            resultScreen.style.borderRadius = '15px';
+            resultScreen.style.maxWidth = '600px';
+            resultScreen.style.boxShadow = '0 8px 16px rgba(0,0,0,0.1)';
+            finalScoreText.innerText = score;
+        }
+
+        // Init
+        loadQuestion();
+    </script>
+</body>
+</html>
